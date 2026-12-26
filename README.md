@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KaarigarKavach
 
-## Getting Started
+**कारीगर कवच · The shield for the makers of Uttar Pradesh's One District One Product crafts.**
 
-First, run the development server:
+Built for **Hack Uttar Pradesh 2026** (Riwa Creatives) by **Team ChiaraDev** — Arena: **ODOP & Heritage**, with a bridge to AI for Bharat.
+
+> Build from U.P. for Bharat.
+
+---
+
+## What it is
+
+KaarigarKavach protects the artisans of Uttar Pradesh's One District One Product (ODOP) crafts from counterfeits. It reads the craft itself like an expert inspector, helps the artisan in their own language, and turns every verified product into a traceable, sellable asset.
+
+A real Banarasi silk saree costs ₹15,000 to weave. A power-loom copy, printed with the same motifs and labelled the same way, sells for ₹2,000. The paper GI certificate, the seller's story and the WhatsApp storefront all look identical. KaarigarKavach makes the craft the proof.
+
+### Four pillars
+
+1. **Authenticity Scanner** — a multimodal model inspects a single phone photo, weighs weave, motifs, zari, glaze and tool marks against curated genuine and counterfeit telltale signs for that craft category, and returns a verdict, a confidence score and an honest checklist.
+2. **Vernacular Artisan Agent** — a voice-first assistant in Hindi, Awadhi and Bhojpuri that lists products, drafts marketing copy, prices fairly and explains PM Vishwakarma, ODOP, PMEGP and Mudra schemes.
+3. **Tamper-proof QR Certificate** — every verified product gets a QR certificate carrying the artisan, district, craft story and authenticity report.
+4. **Verified Marketplace & Impact Dashboard** — buyers browse only verified listings by district; a government dashboard aggregates verified scans, counterfeits blocked and artisan income uplift per district and region.
+
+## Live demo
+
+- **App:** _add Vercel deploy URL here_
+- **Demo video (2–3 min):** _add demo video link here_
+- **Project deliverable (printable PDF):** [`/DELIVERABLE.html`](./public/DELIVERABLE.html) — open in the browser, then Print → Save as PDF.
+
+## Quick start
 
 ```bash
+# 1. Install dependencies
+npm install
+
+# 2. (Optional) add a Gemini key for the live multimodal read
+cp .env.example .env
+#   then edit .env and set GEMINI_API_KEY
+#   get a free key at https://aistudio.google.com/apikey
+
+# 3. Run the dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+#   open http://localhost:3000
+
+# 4. Production build
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Demo mode
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Without a `GEMINI_API_KEY`, both the scanner and the agent fall back to a **domain-aware mock** that uses the curated craft telltale signs. The demo never breaks on a judge's laptop. Add a key in `.env` for a live multimodal read.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tech stack
 
-## Learn More
+| Layer | Choice |
+| --- | --- |
+| Framework | Next.js 16 (App Router) · React 19 · TypeScript |
+| Design system | Tailwind CSS v4, Banarasi / chikankari palette |
+| Multimodal AI | Google Gemini (authenticity reasoning + vernacular agent) |
+| Voice | Web Speech API (hi-IN) for input and readback |
+| Provenance | `qrcode` for tamper-proof QR certificates |
+| Deployment | Vercel |
 
-To learn more about Next.js, take a look at the following resources:
+## Data and sources
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **District / ODOP product / GI tag status:** official UP ODOP portal, cross-checked with the public state index. All 75 districts covered, 38 GI-tagged.
+- **Regional buckets:** follow the Hack Uttar Pradesh 2026 site framing (Awadh HQ, NCR West, Purvanchal, Doab Central, Braj, Bundelkhand).
+- **Craft telltale signs** (genuine vs counterfeit): curated from craft documentation and GI-registry descriptions, one set per craft category.
+- **Artisan profiles and counts:** representative, clearly labelled as illustrative in the UI.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+```
+kaarigar-kavach/
+├── app/
+│   ├── page.tsx                 # Landing
+│   ├── scan/                    # Authenticity scanner
+│   ├── agent/                   # Vernacular artisan agent
+│   ├── marketplace/             # All 75 districts + [id] detail
+│   ├── certificate/[id]/        # QR certificate (client, localStorage-backed)
+│   ├── dashboard/               # Government impact dashboard
+│   ├── about/                   # Team, problem, how it works
+│   └── api/
+│       ├── scan/route.ts        # Multimodal authenticity route
+│       └── agent/route.ts       # Vernacular agent route
+├── components/                  # nav, footer, scanner, voice-agent
+├── lib/                         # data (75 districts), types, utils, llm
+├── public/
+│   ├── DELIVERABLE.html         # Printable project deliverable
+│   └── patterns/paisley.svg     # Decorative motif
+└── README.md
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Notes for the judges
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Try the **Authenticity Scan** with a sample tile (no upload needed) or your own craft photo.
+- Open the **Artisan Agent** in Chrome or Edge for Hindi voice input and readback. Ask _“मुझे अपने क्राफ्ट की कीमत तय करने में मदद करो”_ or _“explain PM Vishwakarma yojana”_.
+- Every verified product links to a printable **QR certificate**.
+- The full project brief lives at [`/DELIVERABLE.html`](./public/DELIVERABLE.html).
+
+---
+
+*This document was developed with the assistance of generative AI tools for research, structuring, and content generation. Final content has been reviewed and validated by the author. Full compliance with: Reg. (EU) 2024/1689 (AI Act) Art. 50 · Italian Law 132/2025 Art. 13 · EU Code of Practice on AI Transparency (2026) · U.S. AI Labeling Act (S. 4915) · U.S. H.R.8479 · U.S. Executive Order on AI (Dec 2025) · California TFAIA & AB 2013 (eff. Jan 2026).*

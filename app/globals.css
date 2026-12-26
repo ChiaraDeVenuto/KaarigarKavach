@@ -1,26 +1,141 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Fonts are injected by next/font in layout.tsx as CSS variables. */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-deva: var(--font-noto-deva), var(--font-inter), sans-serif;
+
+  /* Maroon — Banarasi silk, the brand spine. */
+  --color-maroon-50: #fdf3f4;
+  --color-maroon-100: #fbe4e7;
+  --color-maroon-200: #f8ccd2;
+  --color-maroon-300: #f1a3ad;
+  --color-maroon-400: #e56e80;
+  --color-maroon-500: #d23f56;
+  --color-maroon-600: #b81d3a;
+  --color-maroon-700: #9a1530;
+  --color-maroon-800: #7c1d2e;
+  --color-maroon-900: #5e1422;
+  --color-maroon-950: #2a060f;
+
+  /* Gold — zari thread. */
+  --color-gold-50: #fdfaef;
+  --color-gold-100: #faf0cc;
+  --color-gold-200: #f4df93;
+  --color-gold-300: #edc75a;
+  --color-gold-400: #e3af2f;
+  --color-gold-500: #c9a227;
+  --color-gold-600: #b08c1f;
+  --color-gold-700: #8c6c16;
+  --color-gold-800: #6b4f15;
+  --color-gold-900: #4a3710;
+
+  /* Cream — chikankari muslin. */
+  --color-cream-50: #fefdfb;
+  --color-cream-100: #fdf9f3;
+  --color-cream-200: #fbf3e6;
+  --color-cream-300: #f6e8d0;
+
+  /* Ink — warm neutral text. */
+  --color-ink-50: #f6f5f3;
+  --color-ink-100: #e7e4e0;
+  --color-ink-200: #d2ccc4;
+  --color-ink-300: #b3a99e;
+  --color-ink-400: #8c8174;
+  --color-ink-500: #6b6256;
+  --color-ink-600: #564e45;
+  --color-ink-700: #463f38;
+  --color-ink-800: #2a2420;
+  --color-ink-900: #1a1614;
+
+  /* Status palettes. */
+  --color-verified-50: #ecfdf5;
+  --color-verified-500: #0f7b53;
+  --color-verified-600: #0b5e40;
+  --color-verified-700: #084428;
+  --color-suspect-50: #fffbeb;
+  --color-suspect-500: #b45309;
+  --color-suspect-600: #92400e;
+  --color-fake-50: #fef2f2;
+  --color-fake-500: #b91c1c;
+  --color-fake-600: #991b1b;
+
+  --radius: 0.75rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-cream-50);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: var(--color-gold-300);
+    color: var(--color-ink-900);
+  }
+  /* Accessible focus ring for keyboard users. */
+  :focus-visible {
+    outline: 2px solid var(--color-maroon-700);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .font-deva {
+    font-family: var(--font-deva);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  /* Subtle paisley motif for hero / section bands. */
+  .bg-paisley {
+    background-image: url("/patterns/paisley.svg");
+    background-size: 200px;
+    background-repeat: repeat;
+  }
+  /* Zari gold gradient text used for emphasis. */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #edc75a 0%, #c9a227 45%, #8c6c16 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Soft craft shadow for cards. */
+  .shadow-craft {
+    box-shadow:
+      0 1px 2px rgba(94, 20, 34, 0.04),
+      0 10px 30px rgba(94, 20, 34, 0.08);
+  }
+  .shadow-craft-lg {
+    box-shadow:
+      0 2px 4px rgba(94, 20, 34, 0.06),
+      0 18px 48px rgba(94, 20, 34, 0.12);
+  }
+  /* Thin gold rule used as a section divider. */
+  .rule-gold {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-gold-500),
+      transparent
+    );
+  }
 }

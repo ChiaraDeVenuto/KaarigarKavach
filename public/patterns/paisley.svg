@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <g fill="none" stroke="#8c6c16" stroke-width="1.1" opacity="0.16">
+    <!-- Paisley / mango motif, upper-left anchor. -->
+    <path d="M 92 28 C 138 28 152 70 128 104 C 109 131 78 138 60 120 C 46 106 52 84 70 78 C 84 73 96 64 98 50 C 100 37 92 32 92 28 Z" />
+    <path d="M 80 62 C 100 62 106 80 96 96 C 86 112 70 110 64 96 C 58 82 66 68 80 62 Z" stroke-width="0.85" />
+    <circle cx="90" cy="48" r="2.6" fill="#8c6c16" stroke="none" />
+    <path d="M 74 116 Q 90 122 106 116" stroke-width="0.8" />
+    <!-- Mirrored motif, lower-right, to balance the tile. -->
+    <g transform="translate(200 200) rotate(180)">
+      <path d="M 92 28 C 138 28 152 70 128 104 C 109 131 78 138 60 120 C 46 106 52 84 70 78 C 84 73 96 64 98 50 C 100 37 92 32 92 28 Z" />
+      <circle cx="90" cy="48" r="2.6" fill="#8c6c16" stroke="none" />
+    </g>
+    <!-- Small floral connector. -->
+    <g stroke-width="0.7">
+      <circle cx="100" cy="100" r="3" />
+      <path d="M100 92 L100 108 M92 100 L108 100 M95 95 L105 105 M105 95 L95 105" />
+    </g>
+  </g>
+</svg>
