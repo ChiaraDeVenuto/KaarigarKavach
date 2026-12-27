@@ -241,14 +241,14 @@ tf = _box(s, Inches(1.0), Inches(1.5), SW - Inches(2.0), Inches(1.0))
 _para(tf, "KaarigarKavach", 48, CREAM_TX, bold=True, first=True,
       space_before=0, space_after=0, align=PP_ALIGN.CENTER)
 
-tf = _box(s, Inches(1.0), Inches(2.7), SW - Inches(2.0), Inches(2.4))
-_para(tf, "GitHub", 18, GOLD, bold=True, first=True, space_before=0,
+tf = _box(s, Inches(1.0), Inches(2.55), SW - Inches(2.0), Inches(2.7))
+_para(tf, "Live demo", 18, GOLD, bold=True, first=True, space_before=0,
       space_after=4, align=PP_ALIGN.CENTER)
-_para(tf, "github.com/ChiaraDeVenuto/KaarigarKavach", 20, CREAM_TX,
-      space_before=0, space_after=18, align=PP_ALIGN.CENTER)
-_para(tf, "Live demo and demo video", 18, GOLD, bold=True,
-      space_before=0, space_after=4, align=PP_ALIGN.CENTER)
-_para(tf, "attached to the Unstop submission form", 20, CREAM_TX,
+_para(tf, "kaarigar-kavach-delta.vercel.app", 22, CREAM_TX,
+      space_before=0, space_after=16, align=PP_ALIGN.CENTER)
+_para(tf, "GitHub", 18, GOLD, bold=True, space_before=0,
+      space_after=4, align=PP_ALIGN.CENTER)
+_para(tf, "github.com/ChiaraDeVenuto/KaarigarKavach", 22, CREAM_TX,
       space_before=0, space_after=0, align=PP_ALIGN.CENTER)
 
 tf = _box(s, Inches(1.0), Inches(5.7), SW - Inches(2.0), Inches(0.9))
