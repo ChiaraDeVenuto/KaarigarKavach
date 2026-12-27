@@ -27,6 +27,29 @@ A real Banarasi silk saree costs ₹15,000 to weave. A power-loom copy, printed 
 - **Demo video (2–3 min):** _add demo video link here_
 - **Project deliverable (printable PDF):** [`/DELIVERABLE.html`](./public/DELIVERABLE.html) — open in the browser, then Print → Save as PDF.
 
+## Deploy to Vercel
+
+The app is a standard Next.js project and deploys to Vercel in one click.
+
+**Option A — Dashboard (easiest):**
+
+1. Go to [vercel.com/new](https://vercel.com/new) and import the repo `ChiaraDeVenuto/KaarigarKavach`.
+2. (Optional) Add the environment variable `GEMINI_API_KEY` with a free key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey) for a live multimodal read. Without it the app runs in domain-aware demo mode.
+3. Deploy. The build takes ~90 seconds.
+
+**Option B — CLI:**
+
+```bash
+npm i -g vercel
+vercel login        # one-time, browser OAuth
+vercel --prod --yes # from the project root
+# to enable the live LLM read:
+vercel env add GEMINI_API_KEY production
+vercel --prod --yes
+```
+
+The deploy needs no database and no other secrets. The demo runs with or without `GEMINI_API_KEY`.
+
 ## Quick start
 
 ```bash
